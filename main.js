@@ -12815,7 +12815,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const pts = data2.map((v, i) => `${i / (data2.length - 1) * (w2 - 4) + 2},${h2 - 3 - (v - lo2) / span * (h2 - 6)}`).join(" ");
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { width: w2, height: h2, viewBox: `0 0 ${w2} ${h2}`, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("polyline", { points: pts, fill: "none", stroke: color, strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }) });
   }
-  function KpiCard2({ icon, label, value, delta, status, spark, note, onClick }) {
+  function KpiCard({ icon, label, value, delta, status, spark, note, onClick }) {
     const color = status ? TONE[status] : C2.blue;
     const Tag = onClick ? "button" : "div";
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Tag, { className: `bi-kpi${onClick ? " is-click" : ""}`, type: onClick ? "button" : void 0, onClick, children: [
@@ -13304,7 +13304,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var find = (ms2, label) => ms2.find((m) => m.label === label);
   function Kpi({ m, icon, value, onClick, spark }) {
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-      KpiCard2,
+      KpiCard,
       {
         icon,
         label: m.label,
@@ -13382,9 +13382,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DimFilter, { label: "Channel", options: CHANNELS, value: seg, onChange: setSeg }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "bi-kpis", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "phone", label: "Calls offered", value: fCompact(b.cur.offered), delta: deltaParts({ cur: b.cur.offered, prev: b.prev.offered, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.offered), note: "all channels offered" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "check", label: "Calls answered", value: fCompact(b.cur.answered), delta: deltaParts({ cur: b.cur.answered, prev: b.prev.answered, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.answered) }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "xcircle", label: "Abandoned calls", value: fCompact(b.cur.abandoned), delta: deltaParts({ cur: b.cur.abandoned, prev: b.prev.abandoned, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.abandoned), status: statusOf(ab, ab.cur), note: `${p1(ab.cur)} of offered` }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "phone", label: "Calls offered", value: fCompact(b.cur.offered), delta: deltaParts({ cur: b.cur.offered, prev: b.prev.offered, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.offered), note: "all channels offered" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "check", label: "Calls answered", value: fCompact(b.cur.answered), delta: deltaParts({ cur: b.cur.answered, prev: b.prev.answered, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.answered) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "xcircle", label: "Abandoned calls", value: fCompact(b.cur.abandoned), delta: deltaParts({ cur: b.cur.abandoned, prev: b.prev.abandoned, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.abandoned), status: statusOf(ab, ab.cur), note: `${p1(ab.cur)} of offered` }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: sl2, icon: "gauge" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: aht, icon: "clock" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: fcr, icon: "target" }),
@@ -13501,8 +13501,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: deal, icon: "cart" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: mar, icon: "trend" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: cyc, icon: "clock" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "check", label: "Deals won", value: fInt(c.won), delta: deltaParts({ cur: c.won, prev: b.prev.won, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.won) }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "users", label: "Leads created", value: fCompact(c.leads), delta: deltaParts({ cur: c.leads, prev: b.prev.leads, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.leads) })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "check", label: "Deals won", value: fInt(c.won), delta: deltaParts({ cur: c.won, prev: b.prev.won, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.won) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "users", label: "Leads created", value: fCompact(c.leads), delta: deltaParts({ cur: c.leads, prev: b.prev.leads, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.leads) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "bi-grid2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Panel, { title: "Revenue by product line", sub: "Click a segment to cross-filter", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Donut, { data: byProd.map((x2, i) => ({ label: x2.p, value: x2.s.revenue, color: PAL[i] })), selected: seg, onSelect: (l2) => setSeg(toggle(seg, l2)), center: { value: fAed(allP.cur.revenue), label: "revenue" }, fmt: fCompact }) }),
@@ -13610,9 +13610,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DimFilter, { label: "Department", options: DEPTS, value: seg, onChange: setSeg }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "bi-kpis", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "users", label: "Headcount", value: fInt(c.headcount), delta: deltaParts({ cur: c.headcount, prev: b.prev.headcount, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.headcount), note: "end of period" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "plus", label: "Hires", value: fInt(c.hires), delta: deltaParts({ cur: c.hires, prev: b.prev.hires, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.hires) }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "minus", label: "Exits", value: fInt(c.exits), delta: deltaParts({ cur: c.exits, prev: b.prev.exits, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.exits) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "users", label: "Headcount", value: fInt(c.headcount), delta: deltaParts({ cur: c.headcount, prev: b.prev.headcount, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.headcount), note: "end of period" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "plus", label: "Hires", value: fInt(c.hires), delta: deltaParts({ cur: c.hires, prev: b.prev.hires, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.hires) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "minus", label: "Exits", value: fInt(c.exits), delta: deltaParts({ cur: c.exits, prev: b.prev.exits, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.exits) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: att, icon: "ret" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: eng, icon: "heart" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: abs, icon: "clock" }),
@@ -13710,14 +13710,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DimFilter, { label: "Transport mode", options: MODES, value: seg, onChange: setSeg }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "bi-kpis", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "box", label: "Shipments", value: fCompact(c.shipments), delta: deltaParts({ cur: c.shipments, prev: b.prev.shipments, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.shipments) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "box", label: "Shipments", value: fCompact(c.shipments), delta: deltaParts({ cur: c.shipments, prev: b.prev.shipments, hi: true, kind: "num" }), spark: b.monthly.map((m) => m.shipments) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: otd, icon: "check" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: cps, icon: "dollar" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "dollar", label: "Total logistics cost", value: fAed(c.cost), delta: deltaParts({ cur: c.cost, prev: b.prev.cost, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.cost) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "dollar", label: "Total logistics cost", value: fAed(c.cost), delta: deltaParts({ cur: c.cost, prev: b.prev.cost, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.cost) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: ut3, icon: "truck" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: dmg, icon: "alert" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kpi, { m: ret, icon: "ret" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard2, { icon: "clock", label: "Delay hours", value: fCompact(c.delayH), delta: deltaParts({ cur: c.delayH, prev: b.prev.delayH, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.delayH) })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KpiCard, { icon: "clock", label: "Delay hours", value: fCompact(c.delayH), delta: deltaParts({ cur: c.delayH, prev: b.prev.delayH, hi: false, kind: "num" }), spark: b.monthly.map((m) => m.delayH) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "bi-grid2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Panel, { title: "Shipments by transport mode", sub: "Click a segment to cross-filter", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Donut, { data: byMode.map((x2, i) => ({ label: x2.m, value: x2.s.shipments, color: PAL[i] })), selected: seg, onSelect: (l2) => setSeg(toggle(seg, l2)), center: { value: fCompact(allM.cur.shipments), label: "shipments" }, fmt: fCompact }) }),
@@ -13909,7 +13909,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { key: "days", label: "Average processing days", fmt: (v) => `${v.toFixed(1)} d`, hi: false, kind: "num", target: 3, rec: "Shorten the longest queue first: it usually carries most of the average." },
     { key: "ftr", label: "First-time-right", fmt: p12, hi: true, kind: "pct", target: 0.85, rec: "Cut rework at intake by validating applications at submission instead of after review." }
   ];
-  function GovInner({ ctx, seg, setSeg }) {
+  function Government({ ctx, seg, setSeg }) {
     const { win, region } = ctx;
     const b = (0, import_react32.useMemo)(() => bundle(DATA.gov, govStats, win, region, seg), [win, region, seg]);
     const allM = (0, import_react32.useMemo)(() => bundle(DATA.gov, govStats, win, region, "All"), [win, region]);
@@ -14010,18 +14010,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Insights, { set: ins })
     ] });
-  }
-  var Boundary = class extends import_react32.default.Component {
-    state = { err: null };
-    static getDerivedStateFromError(e2) {
-      return { err: String(e2 && (e2.stack || e2.message) || e2) };
-    }
-    render() {
-      return this.state.err ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("pre", { style: { whiteSpace: "pre-wrap", fontSize: 12, padding: 12, color: "#b53434" }, children: this.state.err }) : this.props.children;
-    }
-  };
-  function Government(props) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Boundary, { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(GovInner, { ...props }) });
   }
 
   // src/bi/platform.tsx
@@ -14196,10 +14184,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       rows.length > 0 && !calc && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "bi-msg", children: "No numeric values found in the selected value column. Pick another column." }),
       calc && /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "bi-kpis is-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard2, { icon: "file", label: "Rows used", value: fInt(calc.n), note: calc.skipped ? `${fInt(calc.skipped)} skipped` : "all rows numeric" }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard2, { icon: "dollar", label: "Total", value: fCompact(calc.total) }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard2, { icon: "bars", label: "Average", value: fCompact(calc.avg) }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard2, { icon: "trend", label: "Largest value", value: fCompact(calc.max) })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard, { icon: "file", label: "Rows used", value: fInt(calc.n), note: calc.skipped ? `${fInt(calc.skipped)} skipped` : "all rows numeric" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard, { icon: "dollar", label: "Total", value: fCompact(calc.total) }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard, { icon: "bars", label: "Average", value: fCompact(calc.avg) }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(KpiCard, { icon: "trend", label: "Largest value", value: fCompact(calc.max) })
         ] }),
         calc.catArr.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "bi-grid2", children: [
           /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Panel, { title: "Share by category", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Donut, { data: calc.catArr.map((x2, i) => ({ label: x2[0], value: x2[1], color: PAL[i % PAL.length] })), center: { value: fCompact(calc.total), label: "total" }, fmt: fCompact }) }),

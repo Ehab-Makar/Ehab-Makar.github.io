@@ -16,12 +16,6 @@
 </head>
 <body>
 <div id="root"></div>
-<script>
-window.__errs=[];
-function show(kind,msg){var d=document.createElement('pre');d.style.cssText='color:#b00;font:12px monospace;padding:8px;white-space:pre-wrap';d.textContent=kind+': '+msg;document.body.appendChild(d);}
-window.addEventListener('error',function(e){show('ERR',String(e.message||e))});
-window.addEventListener('unhandledrejection',function(e){show('REJ',String((e.reason&&e.reason.message)||e.reason))});
-</script>
 <script>window.instinctFile = { initialRoute: '/', route: function (p) { if (typeof p === 'string' && p.charAt(0) === '/') { location.hash = p.slice(1); } } };</script>
 <script src="assets/main.js"></script>
 </body>
